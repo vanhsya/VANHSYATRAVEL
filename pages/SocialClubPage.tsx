@@ -1,3 +1,4 @@
+import { apiUrl } from '@/utils/api';
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import SeoHead from '../components/SeoHead';
@@ -53,7 +54,7 @@ const SocialClubPage: React.FC = () => {
 
   useEffect(() => {
     let active = true;
-    fetch('/api/events')
+    fetch(apiUrl('/api/events'))
       .then((res) => res.json())
       .then((data) => {
         if (active && Array.isArray(data.events)) {
@@ -90,7 +91,7 @@ const SocialClubPage: React.FC = () => {
     setIsSubmitting(true);
 
     try {
-      const response = await fetch('/api/members/register', {
+      const response = await fetch(apiUrl('/api/members/register'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

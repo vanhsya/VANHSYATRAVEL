@@ -1,3 +1,4 @@
+import { apiUrl } from '@/utils/api';
 
 import React, { useState, useRef, useEffect } from 'react';
 
@@ -526,7 +527,7 @@ const VRExperiencePage: React.FC = () => {
     setIsLoading(true);
     try {
         const prompt = `Provide a quick, futuristic travel insight between ${journey.origin} and ${journey.destination}. Mention how the 'Vanhsya Atomic Network' has digitized this corridor. Max 2 sentences.`;
-        const res = await fetch('/api/gemini/generate-text', {
+        const res = await fetch(apiUrl('/api/gemini/generate-text'), {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ prompt }),

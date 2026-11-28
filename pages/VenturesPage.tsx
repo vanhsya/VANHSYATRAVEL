@@ -1,3 +1,4 @@
+import { apiUrl } from '@/utils/api';
 import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import SeoHead from '../components/SeoHead';
@@ -145,7 +146,7 @@ const VenturesPage: React.FC = () => {
   }, [user]);
 
   const refreshImpact = () => {
-    fetch('/api/charity/impact')
+    fetch(apiUrl('/api/charity/impact'))
       .then((r) => r.json())
       .then((d) => {
         if (d && typeof d.totalOrders === 'number') setImpact(d);
@@ -163,7 +164,7 @@ const VenturesPage: React.FC = () => {
     setVError(null);
     setVSaved(null);
     try {
-      const res = await fetch('/api/ventures', {
+      const res = await fetch(apiUrl('/api/ventures'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -199,7 +200,7 @@ const VenturesPage: React.FC = () => {
     setMError(null);
     setMSaved(null);
     try {
-      const res = await fetch('/api/surprises', {
+      const res = await fetch(apiUrl('/api/surprises'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -238,7 +239,7 @@ const VenturesPage: React.FC = () => {
     setSError(null);
     setSSaved(null);
     try {
-      const res = await fetch('/api/surprises', {
+      const res = await fetch(apiUrl('/api/surprises'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -275,7 +276,7 @@ const VenturesPage: React.FC = () => {
     setCSaved(null);
     try {
       const selectedMeta = COUPLES_SCARY_EXPERIENCES.find((x) => x.title === cSelected);
-      const res = await fetch('/api/surprises', {
+      const res = await fetch(apiUrl('/api/surprises'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

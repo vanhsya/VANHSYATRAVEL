@@ -1,3 +1,4 @@
+import { apiUrl } from '@/utils/api';
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import SeoHead from '../components/SeoHead';
@@ -64,7 +65,7 @@ const MeetupDetailPage: React.FC = () => {
     if (!slug) return;
     let active = true;
     setLoading(true);
-    fetch(`/api/events/${encodeURIComponent(slug)}`)
+    fetch(apiUrl(`/api/events/${encodeURIComponent(slug)}`))
       .then(async (res) => {
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || 'Event not found');
@@ -125,7 +126,7 @@ const MeetupDetailPage: React.FC = () => {
     setRsvpSubmitting(true);
 
     try {
-      const response = await fetch(`/api/events/${encodeURIComponent(event.slug)}/rsvp`, {
+      const response = await fetch(apiUrl(`/api/events/${encodeURIComponent(event.slug)}/rsvp`), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -181,7 +182,7 @@ const MeetupDetailPage: React.FC = () => {
     setSurveySubmitting(true);
 
     try {
-      const response = await fetch('/api/surveys', {
+      const response = await fetch(apiUrl('/api/surveys'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

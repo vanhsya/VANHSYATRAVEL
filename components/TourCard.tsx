@@ -1,3 +1,4 @@
+import { apiUrl } from '@/utils/api';
 
 import React, { useState, useCallback, useEffect } from 'react';
 import { Link } from 'react-router-dom';
@@ -71,7 +72,7 @@ const TourCard: React.FC<TourCardProps> = ({ tour, currency }) => {
     setIsGeneratingAI(true);
     try {
         const prompt = `A breathtaking, cinematic, 8k professional travel photograph of ${tour.title} in ${tour.city}, ${tour.country}. High resolution, beautiful lighting, award winning composition.`;
-        const res = await fetch('/api/gemini/generate-image', {
+        const res = await fetch(apiUrl('/api/gemini/generate-image'), {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ prompt, aspectRatio: "16:9" })

@@ -1,3 +1,4 @@
+import { apiUrl } from '@/utils/api';
 import React, { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import SeoHead from '../components/SeoHead';
@@ -45,9 +46,9 @@ const DailyRewardsPage: React.FC = () => {
   const loadVynoHub = useCallback(async () => {
     try {
       const [statusRes, quizRes, lbRes] = await Promise.all([
-        fetch('/api/vyno/status'),
-        fetch('/api/vyno/quiz-questions'),
-        fetch('/api/vyno/leaderboard'),
+        fetch(apiUrl('/api/vyno/status')),
+        fetch(apiUrl('/api/vyno/quiz-questions')),
+        fetch(apiUrl('/api/vyno/leaderboard')),
       ]);
       if (statusRes.ok) {
         const st = await statusRes.json();
@@ -64,9 +65,11 @@ const DailyRewardsPage: React.FC = () => {
       }
 
       if (token || effectiveAccountKey) {
-        const url = token
-          ? '/api/vyno/profile'
-          : `/api/vyno/profile?accountKey=${encodeURIComponent(effectiveAccountKey)}`;
+        const url = apiUrl(
+          token
+            ? '/api/vyno/profile'
+            : `/api/vyno/profile?accountKey=${encodeURIComponent(effectiveAccountKey)}`
+        );
         const profRes = await fetch(url, {
           headers: token ? { Authorization: `Bearer ${token}` } : undefined,
         });
@@ -106,7 +109,7 @@ const DailyRewardsPage: React.FC = () => {
       const headers: Record<string, string> = { 'Content-Type': 'application/json' };
       if (token) headers.Authorization = `Bearer ${token}`;
 
-      const res = await fetch(endpoint, {
+      const res = await fetch(apiUrl(endpoint), {
         method: 'POST',
         headers,
         body: JSON.stringify({
@@ -142,7 +145,7 @@ const DailyRewardsPage: React.FC = () => {
     setErrorMsg(null);
     setFeedback(null);
     try {
-      const res = await fetch('/api/vyno/claims', {
+      const res = await fetch(apiUrl('/api/vyno/claims'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ accountKey: effectiveAccountKey }),

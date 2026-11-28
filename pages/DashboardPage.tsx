@@ -1,3 +1,4 @@
+import { apiUrl } from '@/utils/api';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
@@ -73,8 +74,8 @@ const DashboardPage: React.FC = () => {
     setBookingsLoading(true);
     try {
       const [bookRes, vynoRes] = await Promise.all([
-        fetch('/api/my/bookings', { headers: { Authorization: `Bearer ${token}` } }),
-        fetch('/api/vyno/profile', { headers: { Authorization: `Bearer ${token}` } }),
+        fetch(apiUrl('/api/my/bookings'), { headers: { Authorization: `Bearer ${token}` } }),
+        fetch(apiUrl('/api/vyno/profile'), { headers: { Authorization: `Bearer ${token}` } }),
       ]);
       if (bookRes.ok) {
         const bData = await bookRes.json();
@@ -149,7 +150,7 @@ const DashboardPage: React.FC = () => {
   const openReceiptByRef = async (bookingRef: string) => {
     setRefLookupError(null);
     try {
-      const res = await fetch(`/api/bookings/${encodeURIComponent(bookingRef.trim().toUpperCase())}`);
+      const res = await fetch(apiUrl(`/api/bookings/${encodeURIComponent(bookingRef.trim().toUpperCase())}`));
       const data = await res.json();
       if (!res.ok || !data.booking) {
         setRefLookupError(data.error || 'Booking reference not found.');
@@ -171,7 +172,7 @@ const DashboardPage: React.FC = () => {
     setLookupResult(null);
 
     try {
-      const res = await fetch(`/api/members/${encodeURIComponent(lookupId.trim())}`);
+      const res = await fetch(apiUrl(`/api/members/${encodeURIComponent(lookupId.trim())}`));
       const data = await res.json();
       if (!res.ok) {
         setLookupError(data.error || 'Membership ID not found.');

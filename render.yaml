@@ -1,0 +1,36 @@
+# Render.com blueprint for the Vanhsya backend (supports WebSockets + persistent disk).
+# The Vite frontend stays on Vercel and points at this service via VITE_API_BASE_URL.
+services:
+  - type: web
+    name: vanhsya-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: starter # free plan has no persistent disk / spins down (voice needs always-on)
+    healthCheckPath: /api/health
+    disk:
+      name: vanhsya-data
+      mountPath: /app/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY_FALLBACK
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: ADMIN_PASSCODE
+        sync: false
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: STRIPE_WEBHOOK_SECRET
+        sync: false
+      - key: APP_BASE_URL
+        sync: false
+      - key: VYNO_CONTRACT_ADDRESS
+        sync: false
+      - key: VYNO_CHAIN_ID
+        sync: false
+      - key: VYNO_COMPLIANCE_APPROVED
+        value: "false"

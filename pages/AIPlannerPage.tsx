@@ -1,3 +1,4 @@
+import { apiUrl } from '@/utils/api';
 
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { useAppContext } from '../contexts/AppContext';
@@ -354,7 +355,7 @@ const AIPlannerPage: React.FC = () => {
         if (!dest) return;
         try {
             const imagePrompt = `Create a breathtaking, cinematic, photorealistic 8k image of ${dest}. Wide angle, travel photography, golden hour lighting.`;
-            const response = await fetch('/api/gemini/generate-image', {
+            const response = await fetch(apiUrl('/api/gemini/generate-image'), {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ prompt: imagePrompt, aspectRatio: "16:9" }),
@@ -424,7 +425,7 @@ const AIPlannerPage: React.FC = () => {
             // --- Generate Trip Poster Image ---
             const imagePrompt = `Create a breathtaking, realistic travel photography style image of ${formData.destination}. Capture the essence of ${Array.from(formData.interests).join(', ')}. Cinematic lighting.`;
 
-            fetch('/api/gemini/generate-image', {
+            fetch(apiUrl('/api/gemini/generate-image'), {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ prompt: imagePrompt, aspectRatio: "16:9" }),
@@ -439,7 +440,7 @@ const AIPlannerPage: React.FC = () => {
             .catch(err => console.error("Trip poster generation failed", err));
 
             // --- Generate Itinerary Text (Streaming via SSE) ---
-            const streamResponse = await fetch('/api/gemini/generate-stream', {
+            const streamResponse = await fetch(apiUrl('/api/gemini/generate-stream'), {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ prompt: itineraryPrompt }),

@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAppContext } from '../contexts/AppContext';
 import { BRAND_CONTACTS, buildWhatsAppDirectEnquiryUrl } from '../utils/utm';
+import { apiUrl, wsUrl as buildWsUrl } from '@/utils/api';
 
 // --- CORE AUDIO UTILS (16kHz PCM input -> 24kHz PCM output) ---
 
@@ -446,7 +447,6 @@ const GuideBot: React.FC = () => {
         await outputAudioContextRef.current.resume();
       }
 
-      const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
       const params = new URLSearchParams({
         mode: requestedMode,
         voice: voiceName,
@@ -458,7 +458,7 @@ const GuideBot: React.FC = () => {
         customStyle: customModulation.trim(),
       });
 
-      const wsUrl = `${protocol}//${window.location.host}/live?${params.toString()}`;
+      const wsUrl = buildWsUrl(`/live?${params.toString()}`);
       const ws = new WebSocket(wsUrl);
       wsRef.current = ws;
 
@@ -584,7 +584,7 @@ const GuideBot: React.FC = () => {
     setChatLoading(true);
 
     try {
-      const response = await fetch('/api/gemini/concierge', {
+      const response = await fetch(apiUrl('/api/gemini/concierge'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -638,7 +638,7 @@ const GuideBot: React.FC = () => {
     setTranslating(true);
     setTranslationError('');
     try {
-      const response = await fetch('/api/gemini/translate', {
+      const response = await fetch(apiUrl('/api/gemini/translate'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -667,7 +667,7 @@ const GuideBot: React.FC = () => {
     if (!textToSpeak.trim() || isSpeakingTts) return;
     setIsSpeakingTts(true);
     try {
-      const response = await fetch('/api/gemini/tts', {
+      const response = await fetch(apiUrl('/api/gemini/tts'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ text: textToSpeak, voiceName }),
@@ -774,7 +774,7 @@ const GuideBot: React.FC = () => {
         try {
           const buf = await blob.arrayBuffer();
           const audioBase64 = encode(new Uint8Array(buf));
-          const res = await fetch('/api/gemini/voice-translate', {
+          const res = await fetch(apiUrl('/api/gemini/voice-translate'), {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({

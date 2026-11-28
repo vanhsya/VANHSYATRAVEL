@@ -1,3 +1,4 @@
+import { apiUrl } from '@/utils/api';
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { Tour } from '../types';
 
@@ -67,7 +68,7 @@ const VRAssistant: React.FC<VRAssistantProps> = ({ onClose, tour }) => {
         const systemInstruction = `You are a friendly and enthusiastic travel assistant for Vanhsya's VR Experience page. Your goal is to answer user questions about the virtual tours, destinations, and the VR technology itself. Be engaging and encourage users to explore the virtual experiences. If the user mentions a specific tour, tailor your responses to that tour if possible. Format your responses using Markdown for readability.${tour ? ` Current tour context: ${tour.title} in ${tour.city}, ${tour.country}. Description: ${tour.description}` : ''}`;
 
         try {
-            const response = await fetch('/api/gemini/chat', {
+            const response = await fetch(apiUrl('/api/gemini/chat'), {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
@@ -95,7 +96,7 @@ const VRAssistant: React.FC<VRAssistantProps> = ({ onClose, tour }) => {
     
     const playTTS = async (text: string) => {
         try {
-            const response = await fetch('/api/gemini/tts', {
+            const response = await fetch(apiUrl('/api/gemini/tts'), {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ text, voiceName: 'Kore' }),

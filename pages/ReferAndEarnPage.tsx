@@ -1,3 +1,4 @@
+import { apiUrl } from '@/utils/api';
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import SeoHead from '../components/SeoHead';
@@ -20,7 +21,9 @@ const ReferAndEarnPage: React.FC = () => {
   useEffect(() => {
     const key = user?.membershipId || user?.walletAddress || accountKeyInput.trim();
     if (!token && !key) return;
-    const url = token ? '/api/vyno/profile' : `/api/vyno/profile?accountKey=${encodeURIComponent(key)}`;
+    const url = apiUrl(
+      token ? '/api/vyno/profile' : `/api/vyno/profile?accountKey=${encodeURIComponent(key)}`
+    );
     fetch(url, { headers: token ? { Authorization: `Bearer ${token}` } : undefined })
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => {
@@ -55,7 +58,7 @@ const ReferAndEarnPage: React.FC = () => {
     try {
       const headers: Record<string, string> = { 'Content-Type': 'application/json' };
       if (token) headers.Authorization = `Bearer ${token}`;
-      const res = await fetch('/api/vyno/referrals', {
+      const res = await fetch(apiUrl('/api/vyno/referrals'), {
         method: 'POST',
         headers,
         body: JSON.stringify({

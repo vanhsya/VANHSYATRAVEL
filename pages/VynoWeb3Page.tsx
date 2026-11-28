@@ -1,3 +1,4 @@
+import { apiUrl } from '@/utils/api';
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { ethers } from 'ethers';
@@ -116,7 +117,7 @@ const VynoWeb3Page: React.FC = () => {
 
   useEffect(() => {
     let active = true;
-    fetch('/api/vyno/status')
+    fetch(apiUrl('/api/vyno/status'))
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
         if (active && data) setVynoStatus(data);
@@ -142,7 +143,7 @@ const VynoWeb3Page: React.FC = () => {
           params.set('accountKey', targetKey);
           params.set('walletAddress', targetKey);
         }
-        const res = await fetch(`/api/vyno/profile?${params.toString()}`, {
+        const res = await fetch(apiUrl(`/api/vyno/profile?${params.toString()}`), {
           headers: token ? { Authorization: `Bearer ${token}` } : undefined,
         });
         if (res.ok) {

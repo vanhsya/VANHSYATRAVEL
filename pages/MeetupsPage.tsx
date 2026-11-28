@@ -1,3 +1,4 @@
+import { apiUrl } from '@/utils/api';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import MeetupCard from '../components/MeetupCard';
@@ -89,7 +90,7 @@ const MeetupsPage: React.FC = () => {
 
   useEffect(() => {
     let active = true;
-    fetch('/api/events')
+    fetch(apiUrl('/api/events'))
       .then((res) => res.json())
       .then((data) => {
         if (active && Array.isArray(data.events)) {

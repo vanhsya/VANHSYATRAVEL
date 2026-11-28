@@ -1,3 +1,4 @@
+import { apiUrl } from '@/utils/api';
 import React, { createContext, useCallback, useContext, useState } from 'react';
 import { AuthUser } from '../types';
 
@@ -33,7 +34,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const hydrateFavorites = useCallback(async (authToken: string) => {
     try {
-      const res = await fetch('/api/favorites', {
+      const res = await fetch(apiUrl('/api/favorites'), {
         headers: { Authorization: `Bearer ${authToken}` },
       });
       if (res.ok) {
@@ -52,7 +53,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     async (email: string, password: string) => {
       setLoading(true);
       try {
-        const res = await fetch('/api/auth/login', {
+        const res = await fetch(apiUrl('/api/auth/login'), {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ email, password }),
@@ -86,7 +87,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }) => {
       setLoading(true);
       try {
-        const res = await fetch('/api/auth/register', {
+        const res = await fetch(apiUrl('/api/auth/register'), {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload),
@@ -111,7 +112,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const logout = useCallback(async () => {
     if (token) {
       try {
-        await fetch('/api/auth/logout', {
+        await fetch(apiUrl('/api/auth/logout'), {
           method: 'POST',
           headers: { Authorization: `Bearer ${token}` },
         });
@@ -127,7 +128,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const refreshProfile = useCallback(async () => {
     if (!token) return;
     try {
-      const res = await fetch('/api/auth/me', {
+      const res = await fetch(apiUrl('/api/auth/me'), {
         headers: { Authorization: `Bearer ${token}` },
       });
       if (res.ok) {
@@ -148,7 +149,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     async (updates: Partial<AuthUser>) => {
       if (!token) return { ok: false, error: 'Please sign in first.' };
       try {
-        const res = await fetch('/api/auth/profile', {
+        const res = await fetch(apiUrl('/api/auth/profile'), {
           method: 'PATCH',
           headers: {
             'Content-Type': 'application/json',
@@ -181,7 +182,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         return nextSaved;
       }
       try {
-        const res = await fetch('/api/favorites', {
+        const res = await fetch(apiUrl('/api/favorites'), {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',

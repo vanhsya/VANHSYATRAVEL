@@ -1,3 +1,4 @@
+import { apiUrl } from '@/utils/api';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import SeoHead from '../components/SeoHead';
@@ -162,7 +163,7 @@ const AdminDashboardPage: React.FC = () => {
   const fetchAuthStatus = useCallback(async () => {
     setAuthStatusLoading(true);
     try {
-      const res = await fetch('/api/admin/auth/status');
+      const res = await fetch(apiUrl('/api/admin/auth/status'));
       const data = await res.json();
       setRequiresBootstrap(Boolean(data.requiresBootstrap));
     } catch {
@@ -179,7 +180,7 @@ const AdminDashboardPage: React.FC = () => {
   const loadOverview = useCallback(async (token: string) => {
     setLoadingData(true);
     try {
-      const res = await fetch('/api/admin/overview', {
+      const res = await fetch(apiUrl('/api/admin/overview'), {
         headers: { Authorization: `Bearer ${token}` },
       });
       if (res.status === 401) {
@@ -213,7 +214,7 @@ const AdminDashboardPage: React.FC = () => {
     }
     setAuthSubmitting(true);
     try {
-      const res = await fetch('/api/admin/bootstrap', {
+      const res = await fetch(apiUrl('/api/admin/bootstrap'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ passcode: passcodeInput }),
@@ -239,7 +240,7 @@ const AdminDashboardPage: React.FC = () => {
     setAuthError(null);
     setAuthSubmitting(true);
     try {
-      const res = await fetch('/api/admin/login', {
+      const res = await fetch(apiUrl('/api/admin/login'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ passcode: passcodeInput }),
@@ -261,7 +262,7 @@ const AdminDashboardPage: React.FC = () => {
 
   const handleLogout = async () => {
     if (authToken) {
-      await fetch('/api/admin/logout', {
+      await fetch(apiUrl('/api/admin/logout'), {
         method: 'POST',
         headers: { Authorization: `Bearer ${authToken}` },
       }).catch(() => {});
@@ -278,7 +279,7 @@ const AdminDashboardPage: React.FC = () => {
 
     try {
       const isEdit = eventForm.id !== null;
-      const endpoint = isEdit ? `/api/admin/events/${eventForm.id}` : '/api/admin/events';
+      const endpoint = apiUrl(isEdit ? `/api/admin/events/${eventForm.id}` : '/api/admin/events');
       const method = isEdit ? 'PATCH' : 'POST';
 
       const res = await fetch(endpoint, {
@@ -332,7 +333,7 @@ const AdminDashboardPage: React.FC = () => {
     patch: Partial<{ status: SocialEventStatus; isAdminVerified: boolean; cancellationReason: string }>
   ) => {
     if (!authToken) return;
-    const res = await fetch(`/api/admin/events/${eventId}`, {
+    const res = await fetch(apiUrl(`/api/admin/events/${eventId}`), {
       method: 'PATCH',
       headers: {
         'Content-Type': 'application/json',
@@ -348,7 +349,7 @@ const AdminDashboardPage: React.FC = () => {
 
   const handleDeleteEvent = async (eventId: number) => {
     if (!authToken) return;
-    const res = await fetch(`/api/admin/events/${eventId}`, {
+    const res = await fetch(apiUrl(`/api/admin/events/${eventId}`), {
       method: 'DELETE',
       headers: { Authorization: `Bearer ${authToken}` },
     });
@@ -360,7 +361,7 @@ const AdminDashboardPage: React.FC = () => {
 
   const handleToggleCheckin = async (rsvpId: number) => {
     if (!authToken) return;
-    const res = await fetch(`/api/admin/rsvps/${rsvpId}/checkin`, {
+    const res = await fetch(apiUrl(`/api/admin/rsvps/${rsvpId}/checkin`), {
       method: 'PATCH',
       headers: { Authorization: `Bearer ${authToken}` },
     });
@@ -373,7 +374,7 @@ const AdminDashboardPage: React.FC = () => {
     e.preventDefault();
     if (!authToken || !quickCheckinCode.trim()) return;
     setActionFeedback(null);
-    const res = await fetch('/api/admin/rsvps/checkin-code', {
+    const res = await fetch(apiUrl('/api/admin/rsvps/checkin-code'), {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -393,7 +394,7 @@ const AdminDashboardPage: React.FC = () => {
 
   const handleCancelRsvp = async (rsvpId: number) => {
     if (!authToken) return;
-    const res = await fetch(`/api/admin/rsvps/${rsvpId}/status`, {
+    const res = await fetch(apiUrl(`/api/admin/rsvps/${rsvpId}/status`), {
       method: 'PATCH',
       headers: {
         'Content-Type': 'application/json',
@@ -409,7 +410,7 @@ const AdminDashboardPage: React.FC = () => {
 
   const handleUpdatePartnerStatus = async (id: number, status: 'approved' | 'declined') => {
     if (!authToken) return;
-    const res = await fetch(`/api/admin/partners/${id}`, {
+    const res = await fetch(apiUrl(`/api/admin/partners/${id}`), {
       method: 'PATCH',
       headers: {
         'Content-Type': 'application/json',
@@ -431,7 +432,7 @@ const AdminDashboardPage: React.FC = () => {
     setPreparedDispatchLinks([]);
 
     try {
-      const res = await fetch('/api/admin/notifications/dispatch', {
+      const res = await fetch(apiUrl('/api/admin/notifications/dispatch'), {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -465,7 +466,7 @@ const AdminDashboardPage: React.FC = () => {
     setPackageSaving(true);
     setActionFeedback(null);
     try {
-      const res = await fetch('/api/admin/packages', {
+      const res = await fetch(apiUrl('/api/admin/packages'), {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -502,7 +503,7 @@ const AdminDashboardPage: React.FC = () => {
 
   const handleUpdateBookingStatus = async (bookingId: number, status: string) => {
     if (!authToken) return;
-    const res = await fetch(`/api/admin/bookings/${bookingId}`, {
+    const res = await fetch(apiUrl(`/api/admin/bookings/${bookingId}`), {
       method: 'PATCH',
       headers: {
         'Content-Type': 'application/json',
@@ -521,7 +522,7 @@ const AdminDashboardPage: React.FC = () => {
 
   const handleRefundPayment = async (paymentId: number) => {
     if (!authToken) return;
-    const res = await fetch(`/api/admin/payments/${paymentId}/refund`, {
+    const res = await fetch(apiUrl(`/api/admin/payments/${paymentId}/refund`), {
       method: 'POST',
       headers: { Authorization: `Bearer ${authToken}` },
     });
@@ -536,7 +537,7 @@ const AdminDashboardPage: React.FC = () => {
 
   const handleUpdateEnquiryStatus = async (enquiryId: number, status: TravelEnquiryRecord['status']) => {
     if (!authToken) return;
-    const res = await fetch(`/api/admin/enquiries/${enquiryId}`, {
+    const res = await fetch(apiUrl(`/api/admin/enquiries/${enquiryId}`), {
       method: 'PATCH',
       headers: {
         'Content-Type': 'application/json',
@@ -555,7 +556,7 @@ const AdminDashboardPage: React.FC = () => {
 
   const handleUpdateVentureStatus = async (ventureId: number, status: VentureRequestRecord['status']) => {
     if (!authToken) return;
-    const res = await fetch(`/api/admin/ventures/${ventureId}`, {
+    const res = await fetch(apiUrl(`/api/admin/ventures/${ventureId}`), {
       method: 'PATCH',
       headers: {
         'Content-Type': 'application/json',
@@ -574,7 +575,7 @@ const AdminDashboardPage: React.FC = () => {
 
   const handleUpdateSurpriseStatus = async (orderId: number, status: SurpriseOrderRecord['status']) => {
     if (!authToken) return;
-    const res = await fetch(`/api/admin/surprises/${orderId}`, {
+    const res = await fetch(apiUrl(`/api/admin/surprises/${orderId}`), {
       method: 'PATCH',
       headers: {
         'Content-Type': 'application/json',
@@ -593,7 +594,7 @@ const AdminDashboardPage: React.FC = () => {
 
   const handleModerateConnection = async (connectionId: number, status: MissedConnectionRecord['status']) => {
     if (!authToken) return;
-    const res = await fetch(`/api/admin/connections/${connectionId}`, {
+    const res = await fetch(apiUrl(`/api/admin/connections/${connectionId}`), {
       method: 'PATCH',
       headers: {
         'Content-Type': 'application/json',
@@ -616,7 +617,7 @@ const AdminDashboardPage: React.FC = () => {
     setVynoAdjustSubmitting(true);
     setActionFeedback(null);
     try {
-      const res = await fetch('/api/admin/vyno/adjust', {
+      const res = await fetch(apiUrl('/api/admin/vyno/adjust'), {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

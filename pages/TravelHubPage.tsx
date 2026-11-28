@@ -1,3 +1,4 @@
+import { apiUrl } from '@/utils/api';
 import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import SeoHead from '../components/SeoHead';
@@ -94,8 +95,8 @@ const TravelHubPage: React.FC = () => {
   useEffect(() => {
     let active = true;
     Promise.all([
-      fetch('/api/travel/packages').then((r) => r.json()).catch(() => ({ packages: [] })),
-      fetch('/api/travel/providers/status').then((r) => r.json()).catch(() => null),
+      fetch(apiUrl('/api/travel/packages')).then((r) => r.json()).catch(() => ({ packages: [] })),
+      fetch(apiUrl('/api/travel/providers/status')).then((r) => r.json()).catch(() => null),
     ])
       .then(([pkgData, statusData]) => {
         if (!active) return;
@@ -118,7 +119,7 @@ const TravelHubPage: React.FC = () => {
   const handleCheckProviderSearch = async (service: 'flights' | 'hotels' | 'buses') => {
     setProviderNotice(null);
     try {
-      const res = await fetch(`/api/travel/${service}/search`, {
+      const res = await fetch(apiUrl(`/api/travel/${service}/search`), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -143,7 +144,7 @@ const TravelHubPage: React.FC = () => {
       const headers: Record<string, string> = { 'Content-Type': 'application/json' };
       if (token) headers.Authorization = `Bearer ${token}`;
 
-      const bookRes = await fetch('/api/bookings', {
+      const bookRes = await fetch(apiUrl('/api/bookings'), {
         method: 'POST',
         headers,
         body: JSON.stringify({
@@ -166,7 +167,7 @@ const TravelHubPage: React.FC = () => {
       }
 
       const createdBooking: TravelBookingRecord = bookData.booking;
-      const payRes = await fetch('/api/payments/create-checkout-session', {
+      const payRes = await fetch(apiUrl('/api/payments/create-checkout-session'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ bookingRef: createdBooking.bookingRef }),
@@ -192,7 +193,7 @@ const TravelHubPage: React.FC = () => {
     setEnqSaved(null);
     const serviceType = activeTab === 'packages' ? 'custom_package' : activeTab;
     try {
-      const res = await fetch('/api/travel/enquiries', {
+      const res = await fetch(apiUrl('/api/travel/enquiries'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

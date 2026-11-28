@@ -1,3 +1,4 @@
+import { apiUrl } from '@/utils/api';
 import React, { useState } from 'react';
 import SeoHead from '../components/SeoHead';
 import { PartnerApplicationType } from '../types';
@@ -66,7 +67,7 @@ const PartnersPage: React.FC = () => {
     setSubmitting(true);
 
     try {
-      const res = await fetch('/api/partners/apply', {
+      const res = await fetch(apiUrl('/api/partners/apply'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

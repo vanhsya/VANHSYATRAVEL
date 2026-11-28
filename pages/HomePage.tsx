@@ -1,3 +1,4 @@
+import { apiUrl } from '@/utils/api';
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { TOURS_DATA } from '../constants';
@@ -86,7 +87,7 @@ const HomePage: React.FC = () => {
 
   useEffect(() => {
     let active = true;
-    fetch('/api/events')
+    fetch(apiUrl('/api/events'))
       .then((res) => res.json())
       .then((data) => {
         if (active && Array.isArray(data.events)) {

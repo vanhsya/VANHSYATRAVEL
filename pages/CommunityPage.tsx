@@ -1,3 +1,4 @@
+import { apiUrl } from '@/utils/api';
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import AnimateOnScroll from '../components/AnimateOnScroll';
@@ -137,9 +138,9 @@ const CommunityPage: React.FC = () => {
 
   const loadData = () => {
     Promise.all([
-      fetch('/api/events').then((r) => r.json()).catch(() => ({ events: [] })),
-      fetch('/api/surveys/verified').then((r) => r.json()).catch(() => ({ surveys: [] })),
-      fetch('/api/connections/public').then((r) => r.json()).catch(() => ({ connections: [] })),
+      fetch(apiUrl('/api/events')).then((r) => r.json()).catch(() => ({ events: [] })),
+      fetch(apiUrl('/api/surveys/verified')).then((r) => r.json()).catch(() => ({ surveys: [] })),
+      fetch(apiUrl('/api/connections/public')).then((r) => r.json()).catch(() => ({ connections: [] })),
     ])
       .then(([evData, svData, connData]) => {
         setEvents(Array.isArray(evData.events) ? evData.events : []);
@@ -172,7 +173,7 @@ const CommunityPage: React.FC = () => {
     setConnSuccess(null);
     setConnSubmitting(true);
     try {
-      const res = await fetch('/api/connections', {
+      const res = await fetch(apiUrl('/api/connections'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -215,7 +216,7 @@ const CommunityPage: React.FC = () => {
     setReplySubmitting(true);
     setReplyStatus(null);
     try {
-      const res = await fetch(`/api/connections/${replyTargetId}/reply`, {
+      const res = await fetch(apiUrl(`/api/connections/${replyTargetId}/reply`), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -247,7 +248,7 @@ const CommunityPage: React.FC = () => {
     setSubmitting(true);
 
     try {
-      const res = await fetch('/api/surveys', {
+      const res = await fetch(apiUrl('/api/surveys'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

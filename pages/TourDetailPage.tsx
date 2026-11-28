@@ -1,3 +1,4 @@
+import { apiUrl } from '@/utils/api';
 
 import React, { useState, useEffect, useMemo } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
@@ -332,7 +333,7 @@ const TourDetailPage: React.FC = () => {
     const prompt = `Provide a 5-day weather forecast for ${tour.city}, ${tour.country}. Include temperature in Celsius, weather conditions (e.g., Sunny, Cloudy with showers), and wind speed in km/h. Format the output as clean Markdown in a table format with columns: Day, Condition, Temp (°C), Wind (km/h). Add a single-sentence friendly summary at the top.`;
 
     try {
-        const response = await fetch('/api/gemini/generate-text', {
+        const response = await fetch(apiUrl('/api/gemini/generate-text'), {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ prompt }),
@@ -359,7 +360,7 @@ const TourDetailPage: React.FC = () => {
     const prompt = `Generate 3 to 5 interesting and little-known fun facts about ${tour.city}, ${tour.country}. Format the output as a clean Markdown bulleted list.`;
 
     try {
-        const response = await fetch('/api/gemini/generate-text', {
+        const response = await fetch(apiUrl('/api/gemini/generate-text'), {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ prompt }),
@@ -386,7 +387,7 @@ const TourDetailPage: React.FC = () => {
     const prompt = `Based on a trip to ${tour.city}, ${tour.country} for ${tour.durationHours > 24 ? Math.ceil(tour.durationHours / 24) : 1} day(s), what should I pack? The tour is described as: "${tour.description}". Format the output as a clean Markdown list, categorized.`;
 
     try {
-        const response = await fetch('/api/gemini/generate-text', {
+        const response = await fetch(apiUrl('/api/gemini/generate-text'), {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ prompt }),
@@ -418,7 +419,7 @@ const TourDetailPage: React.FC = () => {
       const headers: Record<string, string> = { 'Content-Type': 'application/json' };
       if (token) headers.Authorization = `Bearer ${token}`;
 
-      const bookRes = await fetch('/api/bookings', {
+      const bookRes = await fetch(apiUrl('/api/bookings'), {
         method: 'POST',
         headers,
         body: JSON.stringify({
@@ -441,7 +442,7 @@ const TourDetailPage: React.FC = () => {
       }
 
       const savedBooking: TravelBookingRecord = bookData.booking;
-      const payRes = await fetch('/api/payments/create-checkout-session', {
+      const payRes = await fetch(apiUrl('/api/payments/create-checkout-session'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ bookingRef: savedBooking.bookingRef }),
@@ -483,7 +484,7 @@ const TourDetailPage: React.FC = () => {
     try {
       setVideoStatus('Synthesizing visuals...');
       const prompt = `A cinematic, high-quality travel video showcasing the beautiful scenery and activities of ${tour.city}, ${tour.country}. ${tour.description}`;
-      const response = await fetch('/api/gemini/generate-video', {
+      const response = await fetch(apiUrl('/api/gemini/generate-video'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ prompt }),

@@ -8,14 +8,14 @@ ENV NODE_ENV=production
 
 # Install dependencies (build needs devDeps like vite/typescript)
 COPY package.json package-lock.json ./
-RUN npm ci
+RUN npm ci --include=dev
 
 # Copy source and build the Vite frontend
 COPY . .
 RUN npm run build
 
-# Persist the SQLite DB on a mounted volume (Render/Railway disk -> /app/data)
-VOLUME ["/app/data"]
+# (Persistent storage: attach a Railway/Render volume mounted at /app/data.
+#  Not required for voice/concierge; only the SQLite DB uses it.)
 
 EXPOSE 3000
 CMD ["node", "server.ts"]

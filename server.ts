@@ -64,6 +64,33 @@ const server = http.createServer(app);
 
 app.set('trust proxy', 1);
 app.use(applySecurityHeaders);
+
+// --- CORS (frontend may be served from a different origin, e.g. Vercel) ---
+const CORS_ALLOWED = new Set<string>([
+  'https://vanhsyatravelsx.vercel.app',
+  'https://www.vanhsya.com',
+  'https://vanhsya.com',
+  ...(process.env.CORS_ORIGINS
+    ? process.env.CORS_ORIGINS.split(',').map((s) => s.trim()).filter(Boolean)
+    : []),
+]);
+app.use((req, res, next) => {
+  const origin = req.headers.origin as string | undefined;
+  const isLocal = !!origin && /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(origin);
+  if (origin && (isLocal || CORS_ALLOWED.has(origin))) {
+    res.setHeader('Access-Control-Allow-Origin', origin);
+    res.setHeader('Vary', 'Origin');
+    res.setHeader('Access-Control-Allow-Methods', 'GET,POST,PATCH,PUT,DELETE,OPTIONS');
+    res.setHeader(
+      'Access-Control-Allow-Headers',
+      req.headers['access-control-request-headers'] || 'Content-Type, Authorization'
+    );
+  }
+  if (req.method === 'OPTIONS') {
+    return res.sendStatus(204);
+  }
+  next();
+});
 app.use(
   express.json({
     limit: '10mb',
